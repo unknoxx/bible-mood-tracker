@@ -1,0 +1,18 @@
+{
+  "name": "Selah — Bible Mood Journal",
+  "short_name": "Selah",
+  "description": "A calm, personal Bible mood tracker and journal.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0e120f",
+  "theme_color": "#0e120f",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

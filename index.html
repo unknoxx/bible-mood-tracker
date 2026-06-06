@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="sanctuary">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Selah — Bible Mood Journal</title>
+  <meta name="description" content="Explore how you feel, pause and breathe, and find comforting Bible verses. A personal, peaceful scripture journal." />
+  
+  <!-- Preconnect and Load Premium Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  
+  <!-- PWA Settings & Mobile Web Capabilities -->
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#0e120f" id="theme-meta-color" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="apple-touch-icon" href="icon.svg" />
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body>
+  <!-- Navigation Header -->
+  <nav role="navigation" aria-label="Main navigation">
+    <div class="nav-container">
+      <a href="#" class="nav-logo" onclick="showSection('explore-page'); return false;">Selah</a>
+      <div class="nav-actions">
+        <!-- Install App Button (Dynamically shown when browser supports installation) -->
+        <button class="nav-btn" id="install-app-btn" onclick="installPWA()" style="display: none; color: var(--accent-gold); border-color: var(--border-gold); background-color: var(--glow-gold);">
+          Install App
+        </button>
+
+        <button class="nav-btn active" id="nav-explore" onclick="showSection('explore-page')" aria-label="Explore mood">Explore</button>
+        <button class="nav-btn" id="nav-journal" onclick="showSection('journal-page')" aria-label="View Journal">Journal</button>
+        
+        <!-- Theme Toggle Button -->
+        <button class="icon-btn theme-toggle" id="theme-toggle-btn" aria-label="Toggle light and dark theme">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+        
+        <!-- Settings Button -->
+        <button class="icon-btn" id="nav-settings" onclick="openSettings()" aria-label="Open Settings">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ═══════════════════════════════════════════════════════════════ -->
+  <!-- EXPLORE PAGE                                                   -->
+  <!-- ═══════════════════════════════════════════════════════════════ -->
+  <div id="explore-page" class="page-section active">
+    <!-- Hero Header -->
+    <section id="hero" aria-labelledby="hero-title">
+      <div class="app">
+        <div class="welcome-badge">Welcome to Selah</div>
+
+        <h1 class="hero-title" id="hero-title">
+          How are you doing<br/><em>today, friend?</em>
+        </h1>
+        <p class="hero-subtitle">
+          Selah is a quiet space to check in. Write down what's on your mind, select your feelings, and find a comforting word from scripture.
+        </p>
+        <button class="hero-cta" onclick="scrollToExplore()" aria-label="Start checking in">
+          Begin check-in
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 5v14M5 12l7 7 7-7"/>
+          </svg>
+        </button>
+
+        <div class="hero-scroll-hint" aria-hidden="true">
+          <span>scroll to begin</span>
+          <div class="scroll-dot"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Mood Explorer Workspace -->
+    <section id="explore" aria-labelledby="explore-title">
+      <div class="app">
+        <div class="section-header reveal">
+          <p class="section-label">Check in</p>
+          <h2 class="section-title" id="explore-title">What's on your mind?</h2>
+          <p class="section-desc">
+            Select any feelings that match your day, or write down your thoughts on the writing sheet below.
+          </p>
+        </div>
+
+        <!-- 1. Categorized Mood Groups (Injected by JS) -->
+        <div class="mood-groups-container reveal" id="mood-groups-container">
+          <!-- Categorized groups of mood chips are loaded here -->
+        </div>
+
+        <!-- 2. Text Input Notes, Slider, Button, and Result wrapped in form container for proper alignment -->
+        <div class="explore-form-container">
+          <!-- Text Input Notes -->
+          <div class="input-wrap reveal">
+            <label class="input-prompt" for="mood-text">Write your thoughts here...</label>
+            <textarea
+              id="mood-text"
+              placeholder="Write down how you are doing today, or what is on your mind..."
+              aria-label="Describe how you're feeling in your own words"
+              maxlength="400"
+            ></textarea>
+          </div>
+
+          <!-- 3. Intensity Slider -->
+          <div class="intensity-wrap reveal">
+            <div class="intensity-header">
+              <span class="intensity-label">How heavy does this feel to carry?</span>
+              <span class="intensity-value" id="intensity-label-display">Somewhere in the middle</span>
+            </div>
+            <div class="intensity-scale">
+              <input
+                type="range"
+                id="intensity"
+                min="1"
+                max="10"
+                value="5"
+                aria-label="Emotional weight from 1 (heavy) to 10 (light)"
+                aria-valuemin="1"
+                aria-valuemax="10"
+                aria-valuenow="5"
+              />
+              <div class="intensity-poles">
+                <span class="intensity-pole">very heavy</span>
+                <span class="intensity-pole">light</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Submit Button -->
+          <button class="find-btn reveal" id="find-btn" onclick="findVerse()" aria-label="Find a verse for my mood">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.3-4.3"/>
+            </svg>
+            Find a verse
+          </button>
+
+          <!-- Verse Presentation Card -->
+          <div id="verse-section" aria-live="polite" aria-label="Your scripture response">
+            <div style="height: 60px"></div>
+          <div class="verse-card" id="verse-card">
+            <div class="verse-glow" aria-hidden="true"></div>
+
+            <div class="verse-mood-badge" id="verse-badge">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+              </svg>
+              <span id="verse-badge-text">For your day</span>
+            </div>
+
+            <span class="verse-quotemark" aria-hidden="true">“</span>
+            <blockquote class="verse-text" id="verse-text"></blockquote>
+            <cite class="verse-ref" id="verse-ref"></cite>
+            <div class="verse-divider"></div>
+            <p class="verse-reflection" id="verse-reflection"></p>
+
+            <div class="verse-actions">
+              <button class="verse-btn verse-btn-primary" onclick="saveToJournal()" id="save-btn" aria-label="Save reflection to journal">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/>
+                  <polyline points="17,21 17,13 7,13 7,21"/>
+                  <polyline points="7,3 7,8 15,8"/>
+                </svg>
+                Save to journal
+              </button>
+              
+              <button class="verse-btn verse-btn-secondary" onclick="copyVerseToClipboard()" aria-label="Copy scripture and reflection text">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                </svg>
+                Copy text
+              </button>
+
+              <button class="verse-btn verse-btn-ghost" onclick="findVerse(true)" aria-label="Find another verse">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="23 4 23 10 17 10"/>
+                  <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>
+                </svg>
+                Find another
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════════ -->
+  <!-- JOURNAL PAGE                                                   -->
+  <!-- ═══════════════════════════════════════════════════════════════ -->
+  <div id="journal-page" class="page-section">
+    <section id="journal" aria-labelledby="journal-title">
+      <div class="app">
+        <!-- Section Header -->
+        <div class="section-header">
+          <p class="section-label">Your History</p>
+          <h2 class="section-title" id="journal-title">Your past notes</h2>
+          <p class="section-desc">A simple history of how you felt and the verses you saved.</p>
+        </div>
+
+        <!-- Mini Stats Dashboard -->
+        <div class="journal-dashboard">
+          <div class="journal-stat-card">
+            <div class="journal-stat-num" id="stats-total-reflections">0</div>
+            <div class="journal-stat-label">Total notes</div>
+          </div>
+          <div class="journal-stat-card">
+            <div class="journal-stat-num" id="stats-dominant-mood">—</div>
+            <div class="journal-stat-label">Dominant mood</div>
+          </div>
+        </div>
+
+        <!-- Utilities Filter Bar -->
+        <div class="journal-utilities">
+          <div class="journal-search-wrap">
+            <svg class="journal-search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.3-4.3"/>
+            </svg>
+            <input type="text" id="journal-search-input" placeholder="Search past notes..." aria-label="Search journal reflections" />
+          </div>
+          
+          <!-- Category Filter Pills (Injected dynamically) -->
+          <div class="journal-filters" id="journal-filters" role="group" aria-label="Filter journal by category">
+            <!-- Filter buttons -->
+          </div>
+        </div>
+
+        <!-- Journal Entries Grid -->
+        <div class="journal-grid" id="journal-grid" role="list" aria-label="Saved journal entries">
+          <!-- Journal entries -->
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════════ -->
+  <!-- MEDITATIVE BREATHING OVERLAY (SELAH PAUSE)                     -->
+  <!-- ═══════════════════════════════════════════════════════════════ -->
+  <div id="selah-overlay" class="selah-overlay" style="display: none;" aria-hidden="true">
+    <div class="selah-breathing-container">
+      <div class="breathing-circle-wrapper">
+        <div class="breathing-circle" id="selah-breathing-circle"></div>
+        <div class="breathing-core"></div>
+      </div>
+      <p class="selah-breathing-text" id="selah-breathing-text">Take a breath...</p>
+    </div>
+  </div>
+
+  <!-- Settings Dialog Modal -->
+  <dialog id="settings-modal" closedby="any" aria-labelledby="settings-title">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="settings-title">AI Settings</h3>
+        <button class="modal-close" onclick="closeSettings()" aria-label="Close settings">✕</button>
+      </div>
+      <div class="modal-body">
+        <p class="settings-help">Provide a Mistral API key to enable personalized, AI-generated scripture matching and reflections tailored to your exact mood.</p>
+        
+        <div class="form-group">
+          <label for="mistral-api-key">Mistral API Key</label>
+          <input type="password" id="mistral-api-key" placeholder="Enter your Mistral API key..." />
+        </div>
+        
+        <div class="form-group">
+          <label for="mistral-model">Model Selection</label>
+          <select id="mistral-model">
+            <option value="mistral-small-latest">Mistral Small (Fast & Balanced)</option>
+            <option value="open-mistral-7b">Mistral 7B (Lightweight)</option>
+            <option value="mistral-large-latest">Mistral Large (Highly Capable)</option>
+          </select>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="verse-btn verse-btn-ghost" onclick="closeSettings()">Cancel</button>
+        <button class="verse-btn verse-btn-primary" onclick="saveSettings()">Save Settings</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Toast Container -->
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Footer -->
+  <footer>
+    <span class="footer-logo">Selah</span>
+    <span>Rest, reflect, and remember — the Word meets you where you are.</span>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/database.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
